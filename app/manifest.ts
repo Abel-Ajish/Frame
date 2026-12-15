@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function manifest(): MetadataRoute.Manifest { return { name: "FRAME Photo Studio", short_name: "FRAME", description: "A private photo editor", start_url: "/", display: "standalone", background_color: "#10110f", theme_color: "#10110f", icons: [] }; }
