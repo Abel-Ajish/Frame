@@ -4,3 +4,32 @@
 
 /* Advanced editor additions */
 .canvas-wrap{max-width:100%;max-height:570px;overflow:auto;display:grid;place-items:center}.canvas-wrap canvas{transform-origin:center center;max-width:100%;max-height:570px;object-fit:contain;box-shadow:0 20px 70px #0008;transition:transform .16s ease}.preview{position:relative}.preview-tools{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 10px;background:#10110fe8;border:1px solid var(--line);border-radius:6px;white-space:nowrap}.preview-tools span{font:10px 'DM Mono';color:var(--muted)}.preview-tools .tool{margin:0;padding:4px 6px}.preview-tools .compare-on{color:var(--accent);background:#3a4132;border-radius:3px}.drag-active{outline:2px dashed var(--green);outline-offset:-10px;background:#252b20}.keyboard-hint{font:9px 'DM Mono';color:var(--dim);padding:12px 0 0}.keyboard-hint kbd{font:9px 'DM Mono';padding:3px 5px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}.quality select{max-width:145px}@media(max-width:560px){.preview-tools{gap:5px;bottom:8px;padding:5px 6px}.preview-tools .tool{font-size:9px;margin:0}.keyboard-hint{line-height:2}}
+
+
+/* Motion system: consistent, restrained transitions across controls and screens */
+:root{--motion-fast:150ms;--motion-ui:240ms;--motion-screen:380ms}
+button,a,select,.stage,.panel,.gallery-card,.preset,.ratio,.tool,.gallery-image,.empty,.brand-mark{transition:background-color var(--motion-ui) ease,border-color var(--motion-ui) ease,color var(--motion-ui) ease,box-shadow var(--motion-ui) ease,transform var(--motion-ui) cubic-bezier(.2,.75,.25,1),opacity var(--motion-ui) ease}
+button:not(:disabled):active{transform:scale(.975)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.nav{position:relative}.nav::after{content:"";position:absolute;left:50%;right:50%;bottom:18px;height:1px;background:var(--accent);transition:left var(--motion-ui) ease,right var(--motion-ui) ease}.nav.active::after{left:0;right:0}
+.intro,.workspace,.gallery-page,.keyboard-hint,.page-foot{animation:screen-arrive var(--motion-screen) both}
+.stage,.panel{animation:panel-arrive 460ms both}.panel{animation-delay:55ms}
+.preview canvas{animation:photo-arrive 420ms cubic-bezier(.2,.75,.25,1) both}
+.preset:hover:not(:disabled),.ratio:hover,.tool:hover,.icon-btn:hover{background:#30362a;color:var(--accent);transform:translateY(-1px)}
+.btn:hover:not(:disabled){box-shadow:0 8px 24px #0004;transform:translateY(-2px)}
+.primary:hover:not(:disabled){background:#d9e2c8}
+.gallery-card:hover{transform:translateY(-4px);border-color:#68745b;box-shadow:0 18px 40px #0004}
+.gallery-image img{transition:transform 500ms cubic-bezier(.2,.75,.25,1)}.gallery-card:hover .gallery-image img{transform:scale(1.035)}
+.empty:hover{border-color:#788368;background:#1d211a}.empty-icon{transition:transform 350ms ease}.empty:hover .empty-icon{transform:translateY(-4px) rotate(-5deg)}
+.slider input{transition:opacity var(--motion-fast) ease}.slider input:active{cursor:grabbing}
+.toggle-effect{width:100%;display:flex;align-items:center;justify-content:flex-start;margin-top:8px;padding:10px 11px;border:1px solid var(--line);border-radius:4px;background:#20231e;color:var(--muted);font-size:10px;text-align:left}.toggle-effect span{margin-left:auto;font:9px 'DM Mono';color:var(--dim)}.toggle-effect.effect-on{border-color:#788368;background:#292e25;color:var(--accent)}.toggle-effect.effect-on span{color:var(--green)}.toggle-effect:disabled{opacity:.35;cursor:not-allowed}
+.overlay{animation:veil-in 180ms ease both}.dialog{animation:dialog-in 260ms cubic-bezier(.2,.75,.25,1) both}.toast{animation:toast-in 240ms cubic-bezier(.2,.75,.25,1) both}
+.preview-tools{animation:tools-in 260ms ease both}
+@keyframes screen-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes panel-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes photo-arrive{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@keyframes veil-in{from{opacity:0}to{opacity:1}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes tools-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
