@@ -96,3 +96,12 @@ Dark theme tokens:
 - Accent soft: `#402632`
 
 Dark mode keeps the same hierarchy and spacing. Do not invert photographs, canvas pixels or saved exports; only the surrounding interface changes. Check the inspector, crop dialog, gallery, inputs, empty state and toolbar in both themes. Keep the selected theme after refresh and ensure the mobile header does not wrap.
+
+## Expanded editing controls
+
+- Exposure is a separate brightness adjustment with a neutral midpoint.
+- Soft focus is a subtle blur effect; do not make it the default.
+- Text overlay is optional and rendered into the exported image. Keep its controls compact: text, colour and size.
+- Creative presets include Portrait, Noir, Pastel, Crisp, Matte and Dream. Presets must be reversible through history and reset.
+- Crop choices include common social, portrait, landscape and square ratios.
+- When saving an edit, preserve both the original source and the rendered preview so reopening an edit never applies its adjustments twice.
