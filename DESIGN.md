@@ -79,3 +79,20 @@ The accent is not a background theme. Most controls remain neutral. Never add pi
 4. Check focus-visible and disabled controls.
 5. Verify reduced-motion styles.
 6. Run lint and production build, then verify the deployed app in Agent Chrome.
+## Appearance themes
+
+FRAME supports both light and dark themes. The theme button sits in the app header and the selection is persisted locally under `frame-theme`.
+
+Dark theme tokens:
+- App background: `#151514`
+- Surface: `#20201F`
+- Soft surface: `#292826`
+- Preview stage: `#111110`
+- Primary ink: `#F1F0EC`
+- Body: `#D1CFC9`
+- Muted: `#AAA69E`
+- Hairline: `#393834`
+- Accent: `#F078A5`
+- Accent soft: `#402632`
+
+Dark mode keeps the same hierarchy and spacing. Do not invert photographs, canvas pixels or saved exports; only the surrounding interface changes. Check the inspector, crop dialog, gallery, inputs, empty state and toolbar in both themes. Keep the selected theme after refresh and ensure the mobile header does not wrap.
