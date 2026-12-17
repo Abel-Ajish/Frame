@@ -21,7 +21,8 @@ async function deleteSaved(id: string) { const db = await openDB(); await new Pr
 export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null), canvasRef = useRef<HTMLCanvasElement>(null), imageRef = useRef<HTMLImageElement | null>(null), historyRef = useRef<Adjustments[]>([initial]);
   const [fileName, setFileName] = useState(""), [source, setSource] = useState(""), [adjust, setAdjust] = useState(initial), [historyIndex, setHistoryIndex] = useState(0);
-  const [tab, setTab] = useState<"edit"|"gallery">("edit"), [saved, setSaved] = useState<Saved[]>([]), [notice, setNotice] = useState(""), [quality, setQuality] = useState("0.94"), [busy, setBusy] = useState(false);\n  const [theme, setTheme] = useState<"light"|"dark">("light");
+  const [tab, setTab] = useState<"edit"|"gallery">("edit"), [saved, setSaved] = useState<Saved[]>([]), [notice, setNotice] = useState(""), [quality, setQuality] = useState("0.94"), [busy, setBusy] = useState(false);
+  const [theme, setTheme] = useState<"light"|"dark">("light");
   const [showCrop, setShowCrop] = useState(false), [compare, setCompare] = useState(false), [zoom, setZoom] = useState(100), [format, setFormat] = useState<"image/jpeg"|"image/png"|"image/webp">("image/jpeg"), [dragging, setDragging] = useState(false);
   const notify = useCallback((message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 2800); }, []);
   const update = useCallback((patch: Partial<Adjustments>) => { setAdjust(current => { const next = { ...current, ...patch }; historyRef.current = [...historyRef.current.slice(0, historyIndex + 1), next].slice(-40); setHistoryIndex(historyRef.current.length - 1); return next; }); }, [historyIndex]);
