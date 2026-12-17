@@ -125,3 +125,5 @@ html[data-theme="dark"] .overlay-options input[type="color"]{background:#292826;
 html[data-theme="dark"] .overlay-options select{background:#292826;border-color:var(--line-strong);color:var(--ink);color-scheme:dark}
 .auto-enhance:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.adjust-actions{gap:8px}.auto-enhance{font-size:8px}}
+
+.crop-position{margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--line)}.crop-position .label-row{margin-top:0}.crop-position .slider{margin:13px 0}.crop-position .slider input{accent-color:var(--accent)}
