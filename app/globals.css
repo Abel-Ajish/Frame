@@ -134,3 +134,7 @@ html[data-theme="dark"] .text-extra input[type="color"]{background:#292826;borde
 
 /* Expanded export actions */
 .export-secondary{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:5px}.export-secondary .save-btn{margin:0;padding:7px 4px}.quality select{max-width:160px}
+
+
+/* Precision straightening and colour tint panel */
+.tint-tools{margin-top:18px;padding-top:15px;border-top:1px solid var(--line,#dedbd5)}.tint-tools .overlay-options{margin:10px 0}.tint-tools input[type=color]{width:34px;height:28px;border:0;background:transparent;padding:0;cursor:pointer}.tint-tools .slider{margin-top:12px}
