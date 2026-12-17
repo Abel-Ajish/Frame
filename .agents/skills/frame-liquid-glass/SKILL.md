@@ -1,43 +1,29 @@
 ---
 name: frame-liquid-glass
-description: Design and implement FRAME photo-editor interfaces using an Instagram-inspired aurora palette and restrained Liquid Glass surfaces, fluid motion, and accessible contrast.
+description: Maintain FRAME's photography-first design system with restrained Liquid Glass only for floating photo tools and overlays.
 ---
 
-# FRAME Aurora Glass UI Skill
+# FRAME Design Skill
 
-Use this skill when changing the FRAME photo editor's visual design, interaction motion, navigation, panels, gallery, or responsive behavior.
+Before changing FRAME visuals, read the repository-root DESIGN.md. It is the authority for palette, typography, layout and motion.
 
-## Visual direction
-- Keep this an original photo-studio interface, not an Instagram clone. Borrow expressive gradients, confident typography, generous image space, rounded controls, and lively transitions.
-- Palette: near-black ink backgrounds; plum/violet ambient light; pink and coral accents; a small amount of cool blue; warm white text. Use gradients for primary actions and active states, not every surface.
-- Use glass selectively for functional layers: sticky navigation, floating editor toolbar, transient dialogs, and toasts. Use quieter surfaces for the photo canvas and editing content so the image stays the focus.
-- Glass recipe: translucent dark fill, 1px soft white edge, inner highlight, backdrop blur and saturation, restrained shadow. Provide a solid translucent fallback when backdrop-filter is unavailable.
-- Preserve text contrast and keyboard focus rings. Avoid important text over busy transparent backgrounds.
+Reference source: https://github.com/VoltAgent/awesome-design-md. FRAME's design system is an original adaptation of its Pinterest, Dribbble and Apple analyses—not a copy of any one brand.
 
-## Motion language
-- Use spring-like easing with cubic-bezier(.16,1,.3,1) for entering screens, panels, and active navigation.
-- Use short press feedback, gentle lift on hover, and subtle scale on active controls. Avoid large bounces or perpetual animation.
-- Animate Editor/Gallery transitions, modal entry, floating toolbar appearance, and image arrival.
-- Respect prefers-reduced-motion: reduce; remove non-essential motion.
+## Non-negotiable visual rules
+- The photograph is the main visual. The interface must support it, not compete with it.
+- No decorative gradient backgrounds, neon glows, oversized marketing hero copy in the editor, all-glass panels, or generic stacks of rounded cards.
+- Keep navigation, inspector and dialogs opaque. Reserve glass for the floating toolbar over the photo and brief overlays.
+- Use the neutral palette, small pink accent and sans-serif typography defined in DESIGN.md.
+- Keep the desktop editor compact: large preview, narrow inspector, no unnecessary vertical hero space.
+- Prefer real visual hierarchy, consistent spacing, hairline dividers and clear labels.
+- Keep animations subtle and short; respect reduced motion.
 
-## Layout and responsive rules
-- Keep the photo preview as the dominant visual area.
-- Keep editing controls grouped in a legible inspector; on tablet/mobile stack the inspector below the canvas.
-- Keep navigation and floating tools usable at narrow widths; never let blur reduce readability.
-- Retain keyboard shortcuts, crop/export behavior, local-only photo storage, and gallery compatibility.
+## Functional safeguards
+Do not break local-only image handling, canvas adjustments, compare, crop ratios, undo/redo, export formats, or IndexedDB gallery compatibility when editing the UI.
 
-## Quality gate
-1. Check desktop, tablet, and narrow mobile widths.
-2. Verify active, hover, focus, and disabled states.
-3. Verify contrast over light and dark photographs.
-4. Check reduced-motion behavior.
-5. Run build and lint/test commands; fix regressions before pushing.
-6. Open the deployed site and verify navigation, upload, editing, export, and gallery flows.
-
-## References
-- Apple Liquid Glass overview: https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass
-- Apple HIG Materials: https://developer.apple.com/design/human-interface-guidelines/materials
-- Apple Adopting Liquid Glass: https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass
-- Vercel React Best Practices: https://vercel.com/blog/introducing-react-best-practices
-
-Apple's guidance is design inspiration: keep Liquid Glass in the functional layer and avoid coating the photo/content layer in decorative blur.
+## Required checks
+- Inspect desktop, tablet and mobile layouts.
+- Check the empty state and a real uploaded photo.
+- Exercise crop, presets, sliders, compare, export and gallery.
+- Check keyboard focus and reduced motion.
+- Run lint/build checks and open the production deployment in Agent Chrome after every push.
