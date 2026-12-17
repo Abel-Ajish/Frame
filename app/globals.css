@@ -100,3 +100,5 @@ html[data-theme="dark"] .dialog .sub{color:var(--muted)}
 html[data-theme="dark"] .drag-active{background:#252421;outline-color:#a8a198}
 @media(max-width:560px){.topbar-actions{gap:0}.topbar-actions .private{display:none}.theme-toggle{height:30px;padding:0 8px}.theme-toggle span{display:none}}
 @media(prefers-reduced-motion:reduce){html,body,.shell,.topbar,.stage,.panel,.dialog,.gallery-card{transition:none!important}}
+
+@media(max-width:560px){.topbar{grid-template-columns:auto 1fr auto;column-gap:12px}.topbar nav{justify-self:center}.topbar-actions{justify-self:end}.theme-toggle span{display:none}}
