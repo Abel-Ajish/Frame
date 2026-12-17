@@ -27,3 +27,10 @@ Do not break local-only image handling, canvas adjustments, compare, crop ratios
 - Exercise crop, presets, sliders, compare, export and gallery.
 - Check keyboard focus and reduced motion.
 - Run lint/build checks and open the production deployment in Agent Chrome after every push.
+## Appearance modes
+
+- Implement both light and dark themes with the header toggle.
+- Persist the user's choice locally as `frame-theme`; default to light for first-time visitors.
+- Apply theme tokens to every interface surface: editor stage, inspector, controls, gallery, crop dialog, toasts and empty states.
+- Never invert the photo canvas or alter exported image pixels when changing the interface theme.
+- Verify the choice survives refresh and the toggle remains accessible at mobile widths.
