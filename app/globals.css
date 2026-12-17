@@ -114,3 +114,14 @@ html[data-theme="dark"] .drag-active{background:#252421;outline-color:#a8a198}
 .overlay-size input{width:min(120px,65%);accent-color:var(--accent)}
 html[data-theme="dark"] .text-overlay-input{background:#292826;border-color:var(--line-strong);color:var(--ink)}
 html[data-theme="dark"] .overlay-options input[type="color"]{background:#292826;border-color:var(--line-strong)}
+
+/* Auto enhancement, typography placement and photo frame controls */
+.adjust-actions{display:flex;align-items:center;gap:10px}
+.auto-enhance{border:0;background:transparent;color:var(--accent);font:9px 'DM Mono',monospace;letter-spacing:.035em;padding:3px 0;cursor:pointer}
+.auto-enhance:disabled{opacity:.35;cursor:not-allowed}
+.overlay-options select{height:26px;padding:0 7px;border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);color:var(--body);font:10px 'DM Sans',sans-serif}
+.frame-tools{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.frame-tools .label-row{margin-bottom:8px}
+html[data-theme="dark"] .overlay-options select{background:#292826;border-color:var(--line-strong);color:var(--ink);color-scheme:dark}
+.auto-enhance:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.adjust-actions{gap:8px}.auto-enhance{font-size:8px}}
